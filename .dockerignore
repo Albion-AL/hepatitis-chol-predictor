@@ -1,0 +1,44 @@
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# Python кеш
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Jupyter
+notebooks/
+*.ipynb
+.ipynb_checkpoints/
+
+# Тесты
+tests/
+.pytest_cache/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Системные файлы macOS
+.DS_Store
+
+# Логи
+*.log
+
+# Датасеты (большие файлы — не включать в образ)
+data/
+*.csv
+*.parquet
+
+# Временные файлы
+*.tmp
+*.bak
