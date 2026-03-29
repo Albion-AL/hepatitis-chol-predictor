@@ -61,7 +61,7 @@ def _train_and_save() -> tuple[FNN_Small, np.ndarray, np.ndarray, object]:
 def _load_model() -> tuple[FNN_Small, object]:
     """Загружает сохранённые веса или обучает с нуля."""
     if os.path.exists(WEIGHTS_PATH):
-        checkpoint = torch.load(WEIGHTS_PATH, map_location=DEVICE)
+        checkpoint = torch.load(WEIGHTS_PATH, map_location=DEVICE, weights_only=False)
         model = FNN_Small(checkpoint["input_dim"]).to(DEVICE)
         model.load_state_dict(checkpoint["model_state"])
         scaler = checkpoint["scaler"]

@@ -63,7 +63,7 @@ async def startup_event():
     FEATURE_ORDER.extend(_get_feature_order())
 
     if os.path.exists(WEIGHTS_PATH):
-        checkpoint = torch.load(WEIGHTS_PATH, map_location=DEVICE)
+        checkpoint = torch.load(WEIGHTS_PATH, map_location=DEVICE, weights_only=False)
         MODEL = FNN_Small(checkpoint["input_dim"]).to(DEVICE)
         MODEL.load_state_dict(checkpoint["model_state"])
         print("Веса загружены из файла.")
